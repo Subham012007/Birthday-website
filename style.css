@@ -1,0 +1,407 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(
+        135deg,
+        #ffdde1,
+        #ee9ca7,
+        #fbc2eb
+    );
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    font-family: Arial, sans-serif;
+    text-align: center;
+    color: #fff;
+}
+
+h1 {
+    font-size: 55px;
+    color: #fff;
+    text-shadow: 2px 3px 8px #d63384;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 20px;
+    color: #fff;
+    letter-spacing: 1px;
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 50px 30px;
+    border-radius: 25px;
+    box-shadow: 0 8px 30px rgba(150, 30, 80, 0.2);
+    width: 90%;
+    max-width: 650px;
+}
+
+.hearts {
+    font-size: 35px;
+    margin-bottom: 25px;
+    animation: heartbeat 1.5s infinite;
+}
+
+button {
+    margin-top: 35px;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 30px;
+    background: #ff4081;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #e91e63;
+    transform: scale(1.08);
+}
+
+#message {
+    margin-top: 25px;
+    color: white;
+    font-size: 25px;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+.cake {
+    position: relative;
+    width: 180px;
+    height: 150px;
+    margin: 50px auto 20px;
+}
+
+.cake-bottom {
+    position: absolute;
+    bottom: 0;
+    width: 180px;
+    height: 55px;
+    background: #ff69b4;
+    border-radius: 10px 10px 15px 15px;
+}
+
+.cake-middle {
+    position: absolute;
+    bottom: 45px;
+    left: 15px;
+    width: 150px;
+    height: 45px;
+    background: #ffb6c1;
+    border-radius: 10px;
+}
+
+.cake-top {
+    position: absolute;
+    bottom: 80px;
+    left: 30px;
+    width: 120px;
+    height: 30px;
+    background: #fff0f5;
+    border-radius: 10px 10px 5px 5px;
+}
+
+.candle {
+    position: absolute;
+    bottom: 108px;
+    left: 85px;
+    width: 10px;
+    height: 35px;
+    background: #fff;
+    z-index: 2;
+}
+
+.flame {
+    position: absolute;
+    top: -22px;
+    left: -3px;
+    width: 16px;
+    height: 22px;
+    background: orange;
+    border-radius: 50% 50% 50% 50%;
+    animation: flicker 0.5s infinite alternate;
+}
+
+@keyframes flicker {
+    from {
+        transform: scale(1);
+        opacity: 1;
+    }
+    to {
+        transform: scale(0.8);
+        opacity: 0.7;
+    }
+}
+
+.balloons {
+    position: fixed;
+    bottom: -100px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    pointer-events: none;
+}
+
+.balloons span {
+    font-size: 40px;
+    animation: floatUp 8s infinite;
+}
+
+.balloons span:nth-child(2) {
+    animation-delay: 2s;
+}
+
+.balloons span:nth-child(3) {
+    animation-delay: 4s;
+}
+
+.balloons span:nth-child(4) {
+    animation-delay: 1s;
+}
+
+.balloons span:nth-child(5) {
+    animation-delay: 3s;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0);
+    }
+    100% {
+        transform: translateY(-120vh);
+    }
+}
+
+.falling-heart {
+    position: fixed;
+    top: -30px;
+    animation: fall 5s linear forwards;
+    pointer-events: none;
+    z-index: 10;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.person-name {
+    font-size: 32px;
+    color: #fff;
+    margin: 20px 0;
+    text-shadow: 2px 2px 5px #d63384;
+}
+
+.birthday-message {
+    max-width: 450px;
+    margin: 15px auto;
+    line-height: 1.8;
+    font-size: 18px;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 20px;
+    border-radius: 15px;
+}
+
+.gallery {
+    margin-top: 40px;
+    width: 100%;
+}
+
+.gallery h2 {
+    font-size: 30px;
+    margin-bottom: 25px;
+    color: white;
+}
+
+.photo-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.photo-container img {
+    width: 160px;
+    height: 190px;
+    object-fit: cover;
+    border: 5px solid white;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: 0.3s;
+}
+
+.photo-container img:hover {
+    transform: scale(1.08) rotate(-3deg);
+}
+
+.gift-section {
+    margin: 40px auto;
+    text-align: center;
+}
+
+.gift-section h2 {
+    margin-bottom: 20px;
+    color: white;
+}
+
+.gift {
+    font-size: 90px;
+    cursor: pointer;
+    transition: 0.4s;
+    animation: giftMove 1.5s infinite;
+}
+
+.gift:hover {
+    transform: scale(1.2);
+}
+
+@keyframes giftMove {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+#gift-message {
+    margin-top: 20px;
+    font-size: 20px;
+    color: white;
+}
+
+.gallery {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.gallery h2 {
+    color: #ff4081;
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+.photos {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.photos img {
+    width: 220px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: transform 0.3s;
+}
+
+.photos img:hover {
+    transform: scale(1.08);
+}
+#lightbox {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.9);
+    justify-content: center;
+    align-items: center;
+}
+
+#bigImage {
+    max-width: 85%;
+    max-height: 85%;
+    border-radius: 15px;
+}
+
+#lightbox span {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: white;
+    font-size: 45px;
+    cursor: pointer;
+}
+#confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 9999;
+}
+
+.confetti {
+    position: absolute;
+    top: -20px;
+    width: 10px;
+    height: 15px;
+    animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+.final-surprise {
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(135deg, #ffb6c1, #ffc0cb);
+    border-radius: 25px;
+    margin: 30px 15px;
+    color: #8b004b;
+}
+
+.final-surprise h1 {
+    font-size: 35px;
+}
+
+.big-heart {
+    font-size: 80px;
+    animation: heartbeat 1s infinite;
+}
+
+@keyframes heartbeat {
+    50% {
+        transform: scale(1.3);
+    }
+}
+
+.final-surprise p {
+    font-size: 18px;
+    line-height: 1.7;
+}
